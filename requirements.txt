@@ -1,0 +1,8 @@
+torch>=2.5,<2.10
+torch_geometric==2.8.1
+ortools>=9.10
+matplotlib>=3.8
+numpy>=1.26
+pytest>=8.0
+# optional, only for the interactive demo
+streamlit>=1.40

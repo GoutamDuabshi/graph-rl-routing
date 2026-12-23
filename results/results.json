@@ -1,0 +1,50 @@
+{
+  "nodes": 20,
+  "test_instances": 200,
+  "train_args": {
+    "nodes": 20,
+    "steps": 3000,
+    "batch": 32,
+    "lr": 0.0001,
+    "dim": 128,
+    "eval_every": 50,
+    "save_every": 100,
+    "max_minutes": 8.5,
+    "resume": true,
+    "seed": 0,
+    "out": "checkpoints/policy.pt",
+    "log": "results/training_log.csv"
+  },
+  "results": [
+    {
+      "method": "Random tour",
+      "mean_length": 10.34,
+      "gap_to_ortools_pct": 170.38,
+      "ms_per_instance": 0.0
+    },
+    {
+      "method": "Nearest neighbour (heuristic)",
+      "mean_length": 4.473,
+      "gap_to_ortools_pct": 16.43,
+      "ms_per_instance": 0.2
+    },
+    {
+      "method": "Graph RL policy (greedy, 1 start)",
+      "mean_length": 4.094,
+      "gap_to_ortools_pct": 6.63,
+      "ms_per_instance": 1.5
+    },
+    {
+      "method": "Graph RL policy (greedy, best of 20 starts)",
+      "mean_length": 3.905,
+      "gap_to_ortools_pct": 1.65,
+      "ms_per_instance": 8.7
+    },
+    {
+      "method": "OR-Tools, guided local search (0.3s)",
+      "mean_length": 3.84,
+      "gap_to_ortools_pct": 0.0,
+      "ms_per_instance": 301.6
+    }
+  ]
+}
